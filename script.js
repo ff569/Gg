@@ -11,15 +11,19 @@
 
   /* ---------- Preloader (once per session) ---------- */
   var seen = localStorage.getItem('chernila_preloader');
+  function hidePreloader() {
+    preloader.classList.add('is-done');
+    localStorage.setItem('chernila_preloader', '1');
+  }
   if (seen) {
     preloader.classList.add('is-done');
+  } else if (document.readyState === 'complete') {
+    setTimeout(hidePreloader, 600);
   } else {
     window.addEventListener('load', function () {
-      setTimeout(function () {
-        preloader.classList.add('is-done');
-        localStorage.setItem('chernila_preloader', '1');
-      }, 600);
+      setTimeout(hidePreloader, 600);
     });
+    setTimeout(hidePreloader, 3000);
   }
 
   /* ---------- Sticky header ---------- */
@@ -101,8 +105,11 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    }, 2500);
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
