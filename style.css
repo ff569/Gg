@@ -215,8 +215,32 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 /* ============ HERO ============ */
 .hero {
   position: relative;
-  padding: 80px 0 120px;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
   overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(244, 241, 234, 0.95) 0%,
+    rgba(244, 241, 234, 0.85) 40%,
+    rgba(244, 241, 234, 0.4) 100%
+  );
 }
 .hero__bg-number {
   position: absolute;
@@ -226,20 +250,21 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-size: 340px;
   line-height: 1;
   color: var(--sand);
-  opacity: 0.4;
+  opacity: 0.3;
   pointer-events: none;
   user-select: none;
+  z-index: 1;
 }
 .hero__inner {
   max-width: var(--wrap);
   margin: 0 auto;
   padding: 0 var(--gutter);
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 60px;
-  align-items: center;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  width: 100%;
+}
+.hero__text {
+  max-width: 640px;
 }
 .hero__kicker {
   font-size: 15px;
@@ -299,14 +324,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .stat__label {
   font-size: 14px;
   opacity: 0.6;
-}
-.hero__visual {
-  position: relative;
-}
-.hero__img {
-  width: 100%;
-  border-radius: var(--radius);
-  box-shadow: 0 20px 60px rgba(44, 44, 44, 0.12);
 }
 
 /* ============ MARQUEE ============ */
@@ -750,8 +767,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1024px) {
-  .hero__inner { grid-template-columns: 1fr; gap: 40px; }
-  .hero__visual { max-width: 500px; }
   .programs__grid { grid-template-columns: repeat(2, 1fr); }
   .process__steps { grid-template-columns: repeat(2, 1fr); }
   .process__gallery { grid-template-columns: repeat(3, 1fr); }
